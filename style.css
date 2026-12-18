@@ -1,0 +1,729 @@
+* { 
+    margin: 0; 
+    padding: 0; 
+    box-sizing: border-box; 
+} 
+ 
+body { 
+    font-family: Arial, sans-serif; 
+    background-color: #160b24; 
+    color: white; 
+} 
+ 
+/* Main App Layout */ 
+.app { 
+    display: flex; 
+    min-height: 100vh; 
+    padding-bottom: 100px; 
+} 
+ 
+/* Sidebar */ 
+.sidebar { 
+    width: 240px; 
+    background-color: #0d0615; 
+    padding: 30px 20px; 
+    position: fixed; 
+    height: 100vh; 
+    left: 0; 
+    top: 0; 
+} 
+ 
+.logo { 
+    font-size: 24px; 
+    font-weight: bold; 
+    margin-bottom: 40px; 
+} 
+ 
+/* Menu */ 
+.menu { 
+    display: flex; 
+    flex-direction: column; 
+    gap: 20px; 
+} 
+ 
+.menu a, 
+.playlist-section a { 
+    color: #b8a9c9; 
+    text-decoration: none; 
+    font-size: 16px; 
+} 
+ 
+.menu a:hover, 
+.playlist-section a:hover { 
+    color: white; 
+} 
+ 
+/* Playlist Section */ 
+.playlist-section { 
+    margin-top: 50px; 
+    display: flex; 
+    flex-direction: column; 
+    gap: 18px; 
+} 
+ 
+.playlist-section h3 { 
+    font-size: 13px; 
+    color: #8d7b9f; 
+    letter-spacing: 1px; 
+} 
+ 
+/* Main Content */ 
+.main-content { 
+    margin-left: 240px; 
+    width: calc(100% - 240px); 
+    padding: 30px 40px; 
+} 
+ 
+/* Header */ 
+.header { 
+    display: flex; 
+    align-items: center; 
+    gap: 20px; 
+    margin-bottom: 40px; 
+} 
+ 
+.header button { 
+    width: 35px; 
+    height: 35px; 
+    border: none; 
+    border-radius: 50%; 
+    background-color: #2a1938; 
+    color: white; 
+    cursor: pointer; 
+} 
+ 
+.header h2 { 
+    margin-left: auto; 
+    margin-right: auto; 
+} 
+ 
+/* Welcome */ 
+.welcome { 
+    margin-bottom: 40px; 
+} 
+ 
+.welcome h1 { 
+    font-size: 32px; 
+} 
+ 
+/* Music Sections */ 
+.music-section { 
+    margin-bottom: 45px; 
+} 
+ 
+.music-section h2 { 
+    margin-bottom: 20px; 
+} 
+ 
+/* Song Grid */ 
+.song-grid { 
+    display: grid; 
+    grid-template-columns: repeat(4, 1fr); 
+    gap: 20px; 
+} 
+ 
+/* Song Card */ 
+.song-card { 
+    background-color: #24132f; 
+    padding: 15px; 
+    border-radius: 12px; 
+    cursor: pointer; 
+    transition: 0.3s; 
+} 
+ 
+.song-card:hover { 
+    background-color: #342044; 
+    transform: translateY(-5px); 
+} 
+ 
+.song-card img { 
+    width: 100%; 
+    aspect-ratio: 1 / 1; 
+    object-fit: cover; 
+    border-radius: 10px; 
+} 
+ 
+.song-card h3 { 
+    margin-top: 12px; 
+    font-size: 16px; 
+} 
+ 
+.song-card p { 
+    margin-top: 6px; 
+    color: #a998b8; 
+    font-size: 14px; 
+} 
+ 
+/* Bottom Player */ 
+.bottom-player { 
+    position: fixed; 
+    bottom: 0; 
+    left: 0; 
+    width: 100%; 
+    height: 95px; 
+    background-color: #0d0615; 
+    border-top: 1px solid #33213f; 
+ 
+    display: flex; 
+    align-items: center; 
+    justify-content: space-between; 
+ 
+    padding: 15px 30px; 
+} 
+ 
+/* Current Song */ 
+.current-song { 
+    display: flex; 
+    align-items: center; 
+    gap: 12px; 
+    width: 250px; 
+} 
+ 
+.current-song img { 
+    width: 60px; 
+    height: 60px; 
+    object-fit: cover; 
+    border-radius: 8px; 
+} 
+ 
+.current-song h4 { 
+    font-size: 15px; 
+} 
+ 
+.current-song p { 
+    margin-top: 5px; 
+    font-size: 13px; 
+    color: #a998b8; 
+} 
+ 
+/* Player Controls */ 
+.player-controls { 
+    display: flex; 
+    flex-direction: column; 
+    align-items: center; 
+    width: 500px; 
+} 
+ 
+.buttons { 
+    display: flex; 
+    align-items: center; 
+    gap: 20px; 
+    margin-bottom: 10px; 
+} 
+ 
+.buttons button { 
+    border: none; 
+    background: transparent; 
+    color: white; 
+    font-size: 22px; 
+    cursor: pointer; 
+} 
+ 
+#play { 
+    background-color: white; 
+    color: #160b24; 
+    width: 40px; 
+    height: 40px; 
+    border-radius: 50%; 
+} 
+ 
+/* Progress Bar */ 
+.progress-container { 
+    display: flex; 
+    align-items: center; 
+    gap: 10px; 
+    width: 100%; 
+} 
+ 
+.progress-container span { 
+    font-size: 12px; 
+    color: #b8a9c9; 
+} 
+ 
+#progress-bar { 
+    flex: 1; 
+    cursor: pointer; 
+} 
+
+
+/* =========================================
+   FULL SCREEN PLAYER
+   ========================================= */
+
+.fullscreen-player { 
+    position: fixed; 
+    inset: 0; 
+ 
+    display: none; 
+    justify-content: center; 
+    align-items: center; 
+ 
+    z-index: 1000; 
+    overflow: hidden; 
+
+    background: #160b24;
+}
+
+
+/* =========================================
+   AMBIENT BLURRED BACKGROUND
+   ========================================= */
+
+.fullscreen-player::before {
+    content: "";
+
+    position: absolute;
+    inset: -100px;
+
+    background-image: var(--cover-image);
+    background-size: cover;
+    background-position: center;
+
+    filter: blur(70px);
+
+    transform: scale(1.2);
+
+    opacity: 0.75;
+
+    z-index: 0;
+}
+
+
+/* Dark overlay over blurred background */
+
+.fullscreen-player::after {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background: rgba(22, 11, 36, 0.45);
+
+    z-index: 1;
+}
+
+
+/* When player is opened */ 
+.fullscreen-player.active { 
+    display: flex; 
+} 
+
+
+/* =========================================
+   CLOSE BUTTON
+   ========================================= */
+
+.close-player { 
+    position: absolute; 
+    top: 30px; 
+    right: 40px; 
+ 
+    background: transparent; 
+    border: none; 
+ 
+    color: white; 
+    font-size: 28px; 
+    cursor: pointer; 
+
+    z-index: 10;
+} 
+
+
+/* =========================================
+   FULLSCREEN CONTENT
+   ========================================= */
+
+.fullscreen-content { 
+    width: 600px; 
+
+    display: flex; 
+    flex-direction: column; 
+    align-items: center; 
+ 
+    text-align: center; 
+
+    position: relative;
+    z-index: 5;
+} 
+
+
+/* =========================================
+   BIG COVER IMAGE
+   ========================================= */
+
+.fullscreen-cover-box { 
+    position: relative; 
+
+    width: 380px; 
+    height: 380px; 
+
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+
+    margin-bottom: 30px; 
+
+    overflow: hidden; 
+    border-radius: 20px; 
+
+    background: transparent;
+
+    z-index: 5;
+} 
+
+
+/* Original image stays completely clear */ 
+
+#fullscreen-cover { 
+    position: relative; 
+    z-index: 6; 
+
+    max-width: 100%; 
+    max-height: 100%; 
+ 
+    width: auto; 
+    height: auto; 
+
+    object-fit: contain; 
+
+    border-radius: 20px; 
+
+    display: block;
+} 
+
+
+/* =========================================
+   SONG TITLE
+   ========================================= */
+
+#fullscreen-title { 
+    font-size: 32px; 
+    margin-bottom: 10px; 
+} 
+
+
+/* =========================================
+   ARTIST
+   ========================================= */
+
+#fullscreen-artist { 
+    color: #b8a9c9; 
+    font-size: 18px; 
+} 
+
+
+/* =========================================
+   FULLSCREEN PROGRESS
+   ========================================= */
+
+.fullscreen-progress { 
+    width: 550px; 
+    margin-top: 30px; 
+
+    position: relative;
+    z-index: 5;
+} 
+
+
+.fullscreen-time { 
+    display: flex; 
+    justify-content: space-between; 
+    margin-bottom: 8px; 
+} 
+
+
+.fullscreen-time span { 
+    font-size: 13px; 
+    color: #b8a9c9; 
+} 
+
+
+#fullscreen-progress-bar { 
+    width: 100%; 
+    cursor: pointer; 
+} 
+
+
+/* =========================================
+   FULLSCREEN SONG INFO
+   ========================================= */
+
+.fullscreen-song-info { 
+    width: 550px; 
+    text-align: left; 
+
+    position: relative;
+    z-index: 5;
+} 
+
+
+.fullscreen-song-info h1 { 
+    font-size: 30px; 
+    margin-bottom: 8px; 
+} 
+
+
+.fullscreen-song-info p { 
+    color: #b8a9c9; 
+    font-size: 17px; 
+} 
+
+
+/* =========================================
+   FULLSCREEN CONTROLS
+   ========================================= */
+
+.fullscreen-controls { 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    gap: 30px; 
+    margin-top: 30px; 
+
+    position: relative;
+    z-index: 5;
+} 
+
+
+.fullscreen-controls button { 
+    border: none; 
+    background: transparent; 
+    color: white; 
+    font-size: 25px; 
+    cursor: pointer; 
+} 
+
+
+.fullscreen-controls button:hover { 
+    transform: scale(1.1); 
+} 
+
+
+/* =========================================
+   FULLSCREEN PLAY BUTTON
+   ========================================= */
+
+#fullscreen-play { 
+    width: 60px; 
+    height: 60px; 
+    border-radius: 50%; 
+
+    background: white; 
+    color: #160b24; 
+
+    font-size: 24px; 
+} 
+
+/* =========================================
+   SHUFFLE AND REPEAT
+   ========================================= */
+
+#shuffle, 
+#repeat { 
+    font-size: 20px; 
+    color: #b8a9c9; 
+} 
+
+#shuffle:hover,
+#repeat:hover {
+    color: white;
+}
+
+/* ================= SEARCH BOX ================= */
+
+.search-box {
+    position: relative;
+    width: 350px;
+}
+
+.search-icon {
+    position: absolute;
+    left: 22px;
+    top: 50%;
+    width: 15px;
+    height: 15px;
+    transform: translateY(-50%);
+    border: 2px solid #a998b8;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.search-icon::after {
+    content: "";
+    position: absolute;
+    width: 7px;
+    height: 2px;
+    background-color: #a998b8;
+    right: -6px;
+    bottom: -3px;
+    transform: rotate(45deg);
+    border-radius: 2px;
+}
+
+#search-input {
+    width: 100%;
+    height: 42px;
+    padding: 0 18px 0 45px;
+    border: none;
+    border-radius: 25px;
+    background-color: #2a1938;
+    color: white;
+    font-size: 14px;
+    outline: none;
+}
+
+#search-input::placeholder {
+    color: #a998b8;
+}
+
+#search-input:focus {
+    background-color: #342044;
+}
+
+
+/* ================= SEARCH PAGE ================= */
+
+#search-section {
+    padding-top: 0px;
+}
+
+#search-section h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    position: relative;
+    z-index: 1;
+    padding-bottom: 120px;
+}
+
+#search-section .search-box {
+    width: 500px;
+    margin:  0 auto 30px auto;
+    
+}
+
+/* Search result cards */
+#search-results {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+#search-results .song-card {
+    width: 100%;
+    min-width: 0;
+}
+
+#search-results .song-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+/* ================= LIBRARY ================= */
+
+#library-section {
+    padding-top: 20px;
+}
+
+#library-section > h2 {
+    margin-bottom: 30px;
+}
+
+.library-options {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    max-width: 700px;
+}
+
+.library-card {
+    background-color: #24132f;
+    padding: 30px;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.library-card:hover {
+    background-color: #342044;
+    transform: translateY(-3px);
+}
+
+.library-card span {
+    font-size: 35px;
+}
+
+.library-card h3 {
+    margin-top: 15px;
+    margin-bottom: 8px;
+}
+
+.library-card p {
+    color: #a998b8;
+}
+
+/* ================= FAVORITE BUTTON ================= */
+
+.favorite-btn {
+    background: none;
+    border: none;
+    color: #ffffff;
+    font-size: 24px;
+    cursor: pointer;
+    margin-top: 8px;
+}
+
+.favorite-btn:hover {
+    color: #ff4d8d;
+}
+
+/* ================= REMOVE FROM PLAYLIST ================= */
+
+.remove-playlist-btn {
+    margin-top: 10px;
+    padding: 6px 14px;
+    border: 1px solid #6f5a7d;
+    border-radius: 20px;
+    background: transparent;
+    color: #c8bacf;
+    font-size: 12px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.remove-playlist-btn:hover {
+    background-color: #342044;
+    color: white;
+    border-color: #a998b8;
+}
+
+/* ================= SIDEBAR PLAYLISTS ================= */
+
+.sidebar {
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar-playlists {
+    margin-top: 40px;
+    padding-top: 0px;
+}
+
+.sidebar-playlists h3 {
+    color: #a998b8;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+.sidebar-playlists a {
+    display: block;
+    color: #c8bad4;
+    text-decoration: none;
+    font-size: 18px;
+    margin-bottom: 25px;
+}
+
+.sidebar-playlists a:hover {
+    color: white;
+}

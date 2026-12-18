@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MyMusic</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Main Application -->
+    <div class="app">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <div class="logo">
+                🎵 MyMusic
+            </div>
+
+            <nav class="menu">
+                <a href="#" id="home-link">🏠 Home</a>
+                <a href="#" id="search-link">🔍 Search</a>
+                <a href="#" id="libray-link">📚 Your Library</a>
+            </nav>
+
+            <div class="sidebar-playlists">
+
+               <h3>PLAYLISTS</h3>
+
+               <a href="#" id="favorites-link">❤️ Favorites</a>
+               <a href="#" id="playlist-link">🎵 My Playlist</a>
+
+        </div>
+
+        </aside>
+
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <section id="home-section">
+
+            <!-- Header -->
+            <header class="header">
+
+                <div>
+                </div>
+
+                <h2>Home</h2>
+
+            </header>
+
+
+            <!-- Welcome -->
+            <section class="welcome">
+                <h1>Good Evening 👋</h1>
+            </section>
+
+
+            <!-- Recently Played -->
+            <section class="music-section">
+
+                <h2>Recently Played</h2>
+
+                <div class="song-grid">
+
+                    <div class="song-card" data-index="0">
+                        <img src="images/song1.jpeg" alt="Song 1">
+                        <h3>Harry Potter Theme</h3>
+                        <p>John Williams</p>
+                    </div>
+
+                    <div class="song-card" data-index="1">
+                        <img src="images/song2.jpg" alt="Song 2">
+                        <h3>One Piece Theme</h3>
+                        <p>Hiroshi Kitadani</p>
+                    </div>
+
+                    <div class="song-card" data-index="2">
+                        <img src="images/song3.jpeg" alt="Song 3">
+                        <h3>Ye Maya Chesave</h3>
+                        <p>Chinmayi</p>
+                    </div>
+
+                    <div class="song-card" data-index="3">
+                        <img src="images/song4.jpeg" alt="Song 4">
+                        <h3>Chinni Gundello</h3>
+                        <p>Sathya Yamini</p>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Popular Songs -->
+            <section class="music-section">
+
+                <h2>Popular Songs</h2>
+
+                <div class="song-grid">
+
+                    <div class="song-card" data-index="4">
+                        <img src="images/song5.jpeg" alt="Song 5">
+                        <h3>Rajasaab Theme</h3>
+                        <p>Sanjith Hegde</p>
+                    </div>
+
+                    <div class="song-card" data-index="5">
+                        <img src="images/song6.jpeg" alt="Song 6">
+                        <h3>Thee Thalapathy</h3>
+                        <p>Rahul Nambiar</p>
+                    </div>
+
+                    <div class="song-card" data-index="6">
+                        <img src="images/song7 (1).jpeg" alt="Song 7">
+                        <h3>Prema Swaramulalo</h3>
+                        <p>A.R.Rahman</p>
+                    </div>
+
+                    <div class="song-card" data-index="7">
+                        <img src="images/song8.jpeg" alt="Song 8">
+                        <h3>OG Firestrom</h3>
+                        <p>Thaman.S</p>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- More Music -->
+            <section class="music-section">
+
+                <h2>More Music</h2>
+
+                <div class="song-grid">
+
+                    <div class="song-card" data-index="8">
+                        <img src="images/song9.jpeg" alt="Song 9">
+                        <h3>Ninnu Kori Title Song</h3>
+                        <p>Arun Gopan</p>
+                    </div>
+
+                    <div class="song-card" data-index="9">
+                        <img src="images/song10.jpeg" alt="Song 10">
+                        <h3>Violin Song</h3>
+                        <p>David Simon</p>
+                    </div>
+
+                    <div class="song-card" data-index="10">
+                        <img src="images/song11.jpeg" alt="Song 11">
+                        <h3>Prema Velluva</h3>
+                        <p>Mickey</p>
+                    </div>
+
+                    <div class="song-card"data-index="11">
+                        <img src="images/song12.jpeg" alt="Song 12">
+                        <h3>My World Is Flying</h3>
+                        <p>Devi Sri Prasad</p>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Your Collection -->
+            <section class="music-section">
+
+                <h2>Your Collection</h2>
+
+                <div class="song-grid">
+
+                    <div class="song-card"data-index="12">
+                        <img src="images/song13.jpeg" alt="Song 13">
+                        <h3>Anaganaga Oka Uru</h3>
+                        <p>Sherya Ghoshal</p>
+                    </div>
+
+                    <div class="song-card" data-index="13">
+                        <img src="images/song14.jpeg" alt="Song 14">
+                        <h3>Fear Song</h3>
+                        <p>Anirudh Ravichandhar</p>
+                    </div>
+
+                    <div class="song-card" data-index="14">
+                        <img src="images/song15.jpeg" alt="Song 15">
+                        <h3>Nee Paata Madhuram </h3>
+                        <p>Anirudh Ravichandhar</p>
+                    </div>
+
+                    <div class="song-card" data-index="15">
+                        <img src="images/song16.jpeg" alt="Song 16">
+                        <h3>Hey Nenila</h3>
+                        <p>Sruthi Ranjani</p>
+                    </div>
+
+                </div>
+
+            </section>
+            </section>
+            <!---Search--->
+        <section id="search-section" style="display: none;">
+
+    <h2>Search </h2>
+    <div class ="search-box">
+        <span class="search-icon"></span>
+        <input type ="text" id="search-input" placeholder="Search songs..">
+    </div>
+
+    <div class="song-grid" id="search-results">
+    </div>
+
+</section>
+<!--- Library----->
+     
+      <section id="library-section" style="display :none">
+
+        <h2>Your Library</h2>
+
+        <div class="library-options">
+            <div class="library-card" id="favorites-card">
+                <span>❤️</span>
+                <h3>Favorites</h3>
+                <p>your liked songs</p>
+            </div>
+            <div class="library-card" id="playlist-card">
+                <span>🎵</span>
+                <h3>My Playlist</h3>
+                <p>Your playlist</p>
+            </div>
+        </div>
+      </section>
+
+      <!---favorites---->
+
+      <section id="favorites-section" style="display: none;">
+
+    <h2>Liked Songs ❤️</h2>
+
+    <div class="song-grid" id="favorites-results"></div>
+
+    </section>
+
+       <section id="playlist-section" style="display: none;">
+
+         <h2>My Playlist 🎵</h2>
+
+      <div class="song-grid" id="playlist-results"></div>
+
+     </section>
+ 
+    </main>
+
+    </div>
+
+
+    <!-- Bottom Music Player -->
+    <div class="bottom-player">
+
+        <!-- Current Song -->
+        <div class="current-song">
+
+            <img id="player-cover"
+                 src="images/song1.jpeg"
+                 alt="Current Song">
+
+            <div>
+                <h4 id="player-title">Song 1</h4>
+                <p id="player-artist">Artist Name</p>
+            </div>
+
+        </div>
+
+
+        <!-- Controls -->
+        <div class="player-controls">
+
+            <div class="buttons">
+
+                <button id="previous">⏮</button>
+
+                <button id="play">▶</button>
+
+                <button id="next">⏭</button>
+                <button id="like-btn">♡</button>
+
+                <button id="playlist-add-btn">＋</button>
+
+            </div>
+
+
+            <!-- Progress -->
+            <div class="progress-container">
+
+                <span id="current-time">0:00</span>
+
+                <input type="range"
+                       id="progress-bar"
+                       value="0">
+
+                <span id="duration">0:00</span>
+
+            </div>
+
+            
+
+        </div>
+
+    </div>
+
+
+    <!-- Audio -->
+    <audio id="audio"></audio>
+
+     <!-- Full Screen Music Player -->
+<div class="fullscreen-player" id="fullscreen-player">
+
+    <button class="close-player" id="close-player">✕</button>
+
+    <div class="fullscreen-content">
+
+       <div class="fullscreen-content">
+
+    <!-- Big Cover -->
+    <div class="fullscreen-cover-box"> 
+    <img id="fullscreen-cover"
+         src="images/song1.jpeg"
+         alt="Song Cover">
+    </div>
+
+    <!-- Song Details -->
+    <div class="fullscreen-song-info">
+        <h1 id="fullscreen-title">Song Title</h1>
+        <p id="fullscreen-artist">Artist Name</p>
+    </div>
+
+    <!-- Progress Bar -->
+    <div class="fullscreen-progress">
+
+        <div class="fullscreen-time">
+            <span id="fullscreen-current-time">0:00</span>
+            <span id="fullscreen-duration">0:00</span>
+        </div>
+
+        <input type="range"
+               id="fullscreen-progress-bar"
+               value="0">
+
+    </div>
+
+    <!-- Controls -->
+    <div class="fullscreen-controls">
+
+        <button id="shuffle">⇄</button>
+
+        <button id="fullscreen-previous">⏮</button>
+
+        <button id="fullscreen-play">▶</button>
+
+        <button id="fullscreen-next">⏭</button>
+
+        <button id="repeat">↻</button>
+
+        <button id="fullscreen-like">♡</button>
+
+    </div>
+
+</div>
+
+    </div>
+
+</div>
+    
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>
